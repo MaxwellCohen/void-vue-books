@@ -1,0 +1,99 @@
+{
+  "framework": "void-vue",
+  "repo": "void-vue-books",
+  "commit": "9a7d00ba4bca51078f487cbe3c95b75651423ba6",
+  "ranAt": "2026-11-28T17:53:38.927Z",
+  "results": {
+    "css-inlining": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "Vite `?inline` CSS import rendered into <style> by the page; Void documents no CSS inlining option (https://void.cloud/reference/config)",
+      "evidence": "SSR HTML has 1 inline <style>, route CSS in 1; 1 <link rel=stylesheet> (/assets/main-CiFCMjEL.css: app-wide Tailwind, none contains the route CSS); computed color applied",
+      "test": "feature-tests/css-inlining.spec.ts"
+    },
+    "font-optimization": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "@fontsource-variable/geist (Fontsource) in main.css + preload <link> from page head() (https://void.cloud/guide/pages-routing/head); Void has no font API",
+      "evidence": "5 Geist @font-face (font-display: swap, same-origin URLs) from Fontsource; preload /assets/geist-latin-wght-normal-BgDaEnEv.woff2 (font/woff2); 0 Google Fonts requests, 1 same-origin font request(s)",
+      "test": "feature-tests/font-optimization.spec.ts"
+    },
+    "image-pipeline": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "vite-imagetools `?w=400;800;1200&format=webp&as=srcset` + hand-written width/height/loading; Void has no image component (https://void.cloud/guide/edge/static-assets)",
+      "evidence": "hero srcset 400w/800w/1200w webp, offscreen avif; decoded widths match descriptors (400,800,1200,400,800); width/height 800x500; offscreen loading=lazy not fetched until scrolled; served as image/webp, image/avif",
+      "test": "feature-tests/image-pipeline.spec.ts"
+    },
+    "caching": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "@void/vue Link prefetch + cacheFor=\"3s\" client page cache (https://void.cloud/reference/api/pages#prefetching); server ISR (routing.revalidate) is Cloudflare-only (https://void.cloud/guide/edge/revalidation)",
+      "evidence": "hover prefetch + click: hit=1; revisit within 3s: hit=1 same renderedAt, 0 requests; after 3.5s: hit=2 new renderedAt; target requests by phase: first,third",
+      "test": "feature-tests/caching.spec.ts"
+    },
+    "route-prefetching": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "@void/vue <Link prefetch=\"hover\"> and prefetch=\"visible\" (https://void.cloud/reference/api/pages#prefetching)",
+      "evidence": "hover → script /assets/hover-target-Cbw8_HjH.js + fetch /feature-tests/route-prefetching/hover-target; scroll into view → script /assets/visible-target-BEW5P-JM.js + fetch /feature-tests/route-prefetching/visible-target; click → 0 requests (prefetched data reused)",
+      "test": "feature-tests/route-prefetching.spec.ts"
+    },
+    "islands": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "*.island.vue page + import ... with { island: \"load\" } (https://void.cloud/guide/pages-routing/islands)",
+      "evidence": "marker in SSR HTML, in 0 of 8 JS responses on the page (preload-helper-DdBB-4Xk.js, islands-client-ucqtStaV.js, serialize-BmB4BfKu-DI9dabdO.js, client-OLUMZa3V.js, IslandCounter-CJG9q0nK.js, IslandCounter-CXev3pRM.js, vue.runtime.esm-bundler-CSt2828Q.js, vue.runtime.esm-bundler-BbCqzboy.js); island hydrated and counted to 1; note: built chunk(s) islands.island-BXzM3OVI.js still contain it (lazy route for client navigation from regular pages, never requested here)",
+      "test": "feature-tests/islands.spec.ts"
+    },
+    "render-modes": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "output: \"static\" SSG, per-page prerender = false SSR, ssr = false client-only (https://void.cloud/guide/ssg, https://void.cloud/guide/ssr)",
+      "evidence": "ssr (prerender=false): \"2026-11-28T17:53:33.912Z\" then \"2026-11-28T17:53:33.940Z\"; client (ssr=false): no SSR markup, rendered in browser; SSG: dist/client/feature-tests/render-modes/static.html built at \"2026-11-28T17:53:24.223Z\", but the node server re-renders it per request (\"2026-11-28T17:53:34.071Z\", \"2026-11-28T17:53:34.098Z\"), so SSG output is only for static hosting of dist/client",
+      "test": "feature-tests/render-modes.spec.ts"
+    },
+    "reactivity": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "Vue ref (adapter UI library built-in) provided by the page, read only in a child (https://void.cloud/guide/pages-routing/overview)",
+      "evidence": "after 3 updates text=3; page (owns ref) setup=1 renders=1; bound child setup=1 renders=4 (Vue VDOM: the reading component's render effect re-runs, component-level granularity)",
+      "test": "feature-tests/reactivity.spec.ts"
+    },
+    "bundle-analysis": {
+      "claimedLabel": "third-party",
+      "status": "pass",
+      "method": "rollup-plugin-visualizer in vite.config.ts behind ANALYZE=1; Void documents no analyzer (https://void.cloud/reference/cli)",
+      "evidence": "ANALYZE=1 vite build wrote dist/stats.html (245548 B treemap, lists vue.runtime and app chunks)",
+      "test": "feature-tests/bundle-analysis.spec.ts"
+    },
+    "third-party-scripts": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "<script defer> added through page head() script descriptor (https://void.cloud/guide/pages-routing/head); no Void script-loading API",
+      "evidence": "SSR head has <script src=\"/feature-tests/fake-third-party.js\" defer=\"\">; ran with document.readyState=interactive at 29ms (domInteractive 21ms), so parsing was not blocked",
+      "test": "feature-tests/third-party-scripts.spec.ts"
+    },
+    "multi-host-deployment": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "void.config target: cloudflare | bun | node (deno also documented) (https://void.cloud/reference/config#target, https://void.cloud/integrations/nodejs-bun-deno)",
+      "evidence": "built cloudflare: dist/ssr/index.js (wrangler.json main=index.js); bun: dist/ssr/index.js (bun dist/ssr/index.js → 200); node: dist/ssr/index.js; deno not installed here, not built",
+      "test": "feature-tests/multi-host-deployment.spec.ts"
+    },
+    "streaming-ssr": {
+      "claimedLabel": "first-party",
+      "status": "pass",
+      "method": "loader defer() deferred prop, Vue Deferred {loading,value} (https://void.cloud/guide/pages-routing/loaders#deferred-props)",
+      "evidence": "2 chunks: shell + fast value at 11ms (pending fallback), slow value at 1513ms in the same response (1500ms defer); browser swapped in the value",
+      "test": "feature-tests/streaming-ssr.spec.ts"
+    },
+    "early-hints": {
+      "claimedLabel": "manual",
+      "status": "pass",
+      "method": "routing.headers adds \"Link: <…>; rel=preload\" to the page (https://void.cloud/guide/edge/headers); no 103 Early Hints support documented",
+      "evidence": "200 with \"Link: </feature-tests/early-hint.svg>; rel=preload; as=image\" (routing.headers); informational responses: none (no 103 from the Node server)",
+      "test": "feature-tests/early-hints.spec.ts"
+    }
+  }
+}
