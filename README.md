@@ -1,5 +1,7 @@
 # Void Vue Books
 
+> `main` now builds for Cloudflare Workers (the Void default) and deploys with `void deploy`; see [Deploy](#deploy). Notes below about `target: "node"` and `npm start` describe the earlier local Node build.
+
 The Books demo (book list at `/`, detail at `/<id>`) ported to [Void](https://void.cloud) Pages
 mode with the Vue adapter (`@void/vue`). Markup, styles, data layer and preview catalog come from
 the `nuxt-books` port.
@@ -34,3 +36,10 @@ Copy `env.example` to `.env` and export the variables before `npm start`. (The e
 - `pages/_not-found.vue`: unmatched URLs.
 - `src/server/`: Drizzle schema, queries, preview catalog fallback (server-only, imported from loaders).
 - Catalog filters live in the URL; components read `useRouter().query` and navigate with `router.visit()`.
+
+## Deploy
+
+`main` deploys to Cloudflare Workers at https://void-vue-books.to-email-max.workers.dev with
+`void deploy` from `.github/workflows/void-deploy.yml` on every push. The workflow needs the
+`CLOUDFLARE_API_TOKEN` and `POSTGRES_URL` secrets and the `CLOUDFLARE_ACCOUNT_ID` variable.
+`POSTGRES_URL` is stored as a Worker secret; without it the app shows the preview catalog.

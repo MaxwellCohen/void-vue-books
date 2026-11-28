@@ -5,10 +5,10 @@
   "scripts": {
     "dev": "vite --port 4320",
     "build": "vite build",
-    "start": "PORT=${PORT:-4320} node dist/ssr/index.js",
-    "preview": "vite preview --port 4320",
     "typecheck": "vue-tsc --noEmit",
-    "postinstall": "void prepare"
+    "postinstall": "void prepare",
+    "deploy": "void deploy --platform cloudflare",
+    "preview": "vite build && vite preview"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

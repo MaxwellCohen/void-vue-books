@@ -11,3 +11,6 @@ dist
 !env.example
 test-results
 playwright-report
+.cloudflare/
+.void/
+.wrangler/

@@ -1,8 +1,9 @@
 import { defineConfig } from "void/config";
 
 export default defineConfig({
-  // Build a standalone Node server (dist/ssr/index.js, Hono + @hono/node-server).
-  target: "node",
+  // Default Void target: Cloudflare Workers, deployed with `void deploy`.
+  cloudflare: { name: "void-vue-books" },
+  worker: { compatibility_date: "2026-11-01", compatibility_flags: ["nodejs_compat"] },
   routing: {
     // Catalog hrefs are built from query strings at runtime, so links stay plain strings.
     typedRoutes: false,
