@@ -1,7 +1,0 @@
-// Traffic settings Void must keep when it republishes the Worker.
-// Without them, a version created by `void secret put` blocks the next deploy.
-{
-  "name": "void-vue-books",
-  "workers_dev": true,
-  "preview_urls": false
-}
