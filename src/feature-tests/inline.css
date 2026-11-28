@@ -1,0 +1,6 @@
+/* Only used by /feature-tests/css-inlining; imported with ?inline so it ships inside the HTML. */
+.ft-inline-marker {
+  color: rgb(1, 2, 3);
+  border-left: 4px solid rgb(37, 99, 235);
+  padding-left: 0.75rem;
+}

@@ -34,3 +34,8 @@ Copy `env.example` to `.env` and export the variables before `npm start`. (The e
 - `pages/_not-found.vue`: unmatched URLs.
 - `src/server/`: Drizzle schema, queries, preview catalog fallback (server-only, imported from loaders).
 - Catalog filters live in the URL; components read `useRouter().query` and navigate with `router.visit()`.
+
+## Feature tests (branch `feature-tests`)
+
+`npm run test:features` builds, serves the production build and runs the Framework Compare
+feature specs; see `feature-tests/README.md` and `feature-tests/results.json`.

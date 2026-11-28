@@ -8,9 +8,12 @@
     "start": "PORT=${PORT:-4320} node dist/ssr/index.js",
     "preview": "vite preview --port 4320",
     "typecheck": "vue-tsc --noEmit",
-    "postinstall": "void prepare"
+    "postinstall": "void prepare",
+    "test:features": "node feature-tests/run.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource/geist-mono": "^5.3.0",
     "@hono/node-server": "^2.1.11",
     "clsx": "^2.1.1",
     "drizzle-orm": "^0.45.4",
@@ -21,12 +24,16 @@
     "vue": "^3.5.46"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.11",
     "@void/vue": "1.12.2",
+    "playwright-core": "^1.65.1",
+    "rollup-plugin-visualizer": "^7.3.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite": "^8.4.0",
+    "vite-imagetools": "^12.0.2",
     "void": "1.12.2",
     "vue-tsc": "^3.3.14"
   }

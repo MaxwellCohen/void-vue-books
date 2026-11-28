@@ -4,6 +4,10 @@ import { toBookFilters, toBookQuery } from "../src/features/book/book-utils";
 import { applyApiDelay } from "../src/server/api-delay";
 import { getBooksCount, getBooksPage } from "../src/server/book-queries";
 
+// Search/filter/page come from the query string, so the list is rendered per request
+// (void.config.ts sets output: "static" for the feature-tests render-modes demo).
+export const prerender = false;
+
 export type Props = InferProps<typeof loader>;
 
 export const loader = defineHandler(async (c) => {

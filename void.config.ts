@@ -2,10 +2,20 @@ import { defineConfig } from "void/config";
 
 export default defineConfig({
   // Build a standalone Node server (dist/ssr/index.js, Hono + @hono/node-server).
-  target: "node",
+  // VOID_TARGET lets feature-tests/multi-host-deployment.spec.ts build the other targets.
+  target: (process.env.VOID_TARGET ?? "node") as "node" | "bun" | "deno" | "cloudflare",
+  // Build-time SSG for pages without a loader; pages that need per-request data opt out
+  // with `export const prerender = false` (see /feature-tests/render-modes).
+  output: "static",
   routing: {
     // Catalog hrefs are built from query strings at runtime, so links stay plain strings.
     typedRoutes: false,
+    // Manual preload Link header for /feature-tests/early-hints (Void has no 103 Early Hints API).
+    headers: {
+      "/feature-tests/early-hints": [
+        "Link: </feature-tests/early-hint.svg>; rel=preload; as=image",
+      ],
+    },
   },
   head: {
     titleTemplate: "%s · Void Vue Books",
@@ -16,12 +26,6 @@ export default defineConfig({
     ],
     link: [
       { rel: "icon", href: "/favicon.ico" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400&display=swap",
-      },
     ],
     script: [
       {

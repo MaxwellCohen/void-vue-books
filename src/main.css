@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Self-hosted Geist (Fontsource) instead of Google Fonts; @font-face uses font-display: swap. */
+@import "@fontsource-variable/geist/wght.css";
+@import "@fontsource/geist-mono/400.css";
 
 @theme {
   --color-gray: #a1a1aa;
@@ -23,7 +26,7 @@
   --color-danger: #e54848;
   --color-warning: #f5a524;
 
-  --font-sans: "Geist", system-ui, -apple-system, sans-serif;
+  --font-sans: "Geist Variable", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 
   --tracking-tight: -0.02em;
