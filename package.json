@@ -1,0 +1,33 @@
+{
+  "name": "void-vue-books",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 4320",
+    "build": "vite build",
+    "start": "PORT=${PORT:-4320} node dist/ssr/index.js",
+    "preview": "vite preview --port 4320",
+    "typecheck": "vue-tsc --noEmit",
+    "postinstall": "void prepare"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.23",
+    "postgres": "^4.1.1",
+    "tailwind-merge": "^3.7.1",
+    "thumbhash": "^0.1.1",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@void/vue": "1.12.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.0",
+    "void": "1.12.2",
+    "vue-tsc": "^3.3.14"
+  }
+}
