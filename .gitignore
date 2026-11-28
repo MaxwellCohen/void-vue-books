@@ -8,6 +8,6 @@ dist
 .env.*
 *.tsbuildinfo
 .DS_Store
-!.env.example
+!env.example
 test-results
 playwright-report

@@ -24,7 +24,7 @@ npm start              # node dist/ssr/index.js on PORT (default 4320)
 - Unset: the server uses the built-in preview catalog (`src/features/book/data` plus generated books).
 - `API_DELAY_MS` or `?delay=<ms>` adds an artificial loader delay (max 3s).
 
-Copy `.env.example` to `.env` and export the variables before `npm start`.
+Copy `env.example` to `.env` and export the variables before `npm start`. (The example has no leading dot: Void 1.12.2 refuses to build while a `.env.example` file is in the project root, even on `target: "node"`.)
 
 ## Layout
 
